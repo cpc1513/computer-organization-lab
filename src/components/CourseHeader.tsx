@@ -114,7 +114,7 @@ export function CourseHeader() {
     <header className="topbar">
       <div className="wrap top-inner">
         <Link to="/" className="brand">
-          <img src="../favicon.svg" width="36" height="36" alt="" />
+          <img src="./favicon.svg" width="36" height="36" alt="" />
           计组实验室
         </Link>
         <nav aria-label="主导航">

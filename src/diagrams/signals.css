@@ -1,0 +1,244 @@
+.wire path {
+  fill: none;
+  stroke: #94a9a1;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.wire.high path {
+  stroke: #0d8764;
+}
+.wire.pending path {
+  stroke: #b9c9c1;
+  stroke-dasharray: 5 6;
+}
+.wire.high .pulse {
+  stroke: #a9ffbd;
+  stroke-width: 2;
+  stroke-dasharray: 6 22;
+  animation: charge 0.7s linear infinite;
+}
+@keyframes charge {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.chip path,
+.chip circle {
+  stroke: #284e40;
+  fill: white;
+  stroke-width: 2.5;
+}
+.chip.lit path,
+.chip.lit circle {
+  fill: #c7f5da;
+  stroke: #087653;
+}
+.chip text {
+  font: 600 14px var(--c-mono);
+  text-anchor: middle;
+  fill: #173a30;
+}
+.chip .net-bit {
+  font-size: 18px;
+  fill: #00734d;
+}
+.visual-content .diagram-controls {
+  margin: 8px 0 14px;
+  gap: 7px;
+}
+.visual-content .diagram-controls button,
+.visual-content .diagram-controls label {
+  font-size: 13px;
+}
+.diagram-controls button[aria-pressed='true'],
+.diagram-controls button:hover:not(:disabled) {
+  background: #087655;
+  color: white;
+  border-color: #087655;
+}
+.diagram-controls button:disabled {
+  cursor: default;
+}
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #edf7f0;
+  color: #19543f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.visual-content .diagram-svg {
+  background: #fbfdfb;
+  border: 1px solid #e0ebe4;
+  border-radius: 10px;
+}
+.visual-content .diagram-block rect,
+.visual-content .bit-cell,
+.seven-segment,
+.memory-cell,
+.pipeline-cell,
+.fsm-state {
+  transition:
+    fill 0.24s,
+    stroke 0.24s;
+}
+.visual-content .diagram-flow.active:not(.control) {
+  stroke-dasharray: 13 3;
+  animation: travel 1.2s linear infinite;
+}
+.visual-content .diagram-flow.control.active {
+  animation: travel 2s linear infinite;
+  stroke-dasharray: 5 3;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.visual-content .diagram-label,
+.visual-content .diagram-value {
+  font-size: 16px;
+}
+.visual-content .diagram-small-label {
+  font-size: 14px;
+}
+.visual-content .diagram-table td,
+.visual-content .diagram-table th {
+  padding: 8px;
+  font-size: 13px;
+}
+.visual-content .diagram-table-wrap {
+  overflow: auto;
+}
+.visual-content svg text {
+  pointer-events: none;
+}
+.visual-content .diagram-controls input[type='number'] {
+  width: 95px;
+}
+.visual-content .diagram-controls input[type='range'] {
+  width: 135px;
+}
+.visual-content .diagram-controls label {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .visual-content .diagram-svg {
+    min-width: 0;
+  }
+  .visual-content:not(.zoomed) .diagram-svg {
+    max-width: 100%;
+  }
+  .visual-host.is-expanded .visual-content:not(.zoomed) .diagram-svg {
+    min-width: 0;
+  }
+  .visual-content > div {
+    min-width: 0;
+  }
+  .visual-content .diagram-controls,
+  .readout {
+    position: sticky;
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-content * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.fsm-route {
+  stroke-dasharray: 12 5;
+  animation: travel 1.25s linear infinite;
+}
+.last-edge {
+  animation: commit 0.85s forwards;
+  pointer-events: none;
+}
+@keyframes commit {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.state-bubble {
+  transition: fill 0.3s;
+}
+.lab-hint,
+.history {
+  font-size: 14px;
+  color: #365c4d;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+.history {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.history span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #edf1fa;
+  color: #3c4b92;
+  font: 13px var(--c-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  .last-edge {
+    display: none;
+  }
+}
+.transition-dot {
+  animation: transition-trace 0.65s ease-in-out both;
+}
+@keyframes transition-trace {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.kmap-group,
+.wire:not(.pending) .signal-line {
+  animation: signal-draw 0.42s ease-out both;
+  pointer-events: none;
+}
+.kmap-group {
+  animation-duration: 0.72s;
+}
+@keyframes signal-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  #fsm .diagram-svg text {
+    font-size: 21px;
+  }
+  #fsm .diagram-svg .state-bubble ~ text {
+    font-size: 18px;
+  }
+  .lab-page .diagram-controls button {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .lab-page {
+    padding-top: 6px;
+  }
+}

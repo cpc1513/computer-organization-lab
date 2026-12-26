@@ -1,0 +1,214 @@
+.program.assembly {
+  width: min(1460px, 96%);
+}
+.assembly-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(338px, 29%);
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+.assembly .processor {
+  padding: 13px;
+  overflow: hidden;
+}
+.processor .sim-tools b {
+  margin-right: auto;
+}
+.assembly-scroll,
+.control-roll {
+  overflow: auto;
+  margin: 12px 0;
+}
+.assembly-svg {
+  background: #f7fcf9;
+  border-radius: 12px;
+  width: 100%;
+  min-width: 760px;
+  user-select: none;
+  border: 1px solid #deebe4;
+  display: block;
+}
+.asm-block rect {
+  fill: white;
+  stroke: #92b2a3;
+  stroke-width: 1.7;
+}
+.asm-block text {
+  fill: #184537;
+}
+.asm-ctrl text {
+  fill: #4a53a7;
+  font: 14px var(--c-mono);
+}
+.asm-wire path {
+  fill: none;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.asm-line {
+  stroke: #a7bcb2;
+  stroke-width: 2.5;
+}
+.asm-wire.live .asm-line {
+  stroke: #098460;
+  stroke-dasharray: 12 4;
+  animation: asm-live 1s linear infinite;
+}
+@keyframes asm-live {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.asm-wire.bad .asm-line {
+  stroke: #b64624;
+  stroke-width: 4;
+}
+.asm-wire.chosen .asm-line,
+.asm-wire:hover .asm-line {
+  stroke: #5c60bd;
+  stroke-width: 4;
+}
+.asm-pin {
+  cursor: pointer;
+}
+.asm-pin:hover circle:last-of-type {
+  stroke: #7257ca;
+  stroke-width: 4;
+}
+.asm-pin text {
+  pointer-events: none;
+}
+.port-info,
+.aligned,
+.mismatch {
+  background: #e6f6ed;
+  color: #075941;
+  border-radius: 10px;
+  padding: 12px;
+  line-height: 1.65;
+}
+.port-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mismatch {
+  background: #fff0de;
+  color: #923911;
+}
+.assembly .codecard textarea {
+  margin: 10px 0;
+  min-height: 218px;
+  font-size: 13px;
+}
+.verdict input[type='range'] {
+  width: 100%;
+  margin: 16px 0;
+}
+.asm-details {
+  margin-top: 16px;
+}
+.net-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 6px 16px;
+}
+.net-grid label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #e1ebe6;
+}
+.net-grid select {
+  margin-left: auto;
+}
+.net-grid code {
+  min-width: 84px;
+  text-align: end;
+}
+.assembly table {
+  border-collapse: collapse;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+}
+.assembly td,
+.assembly th {
+  padding: 8px;
+  border-bottom: 1px solid #d8e6df;
+}
+.assembly th {
+  color: #36574c;
+  font-size: 13px;
+}
+.assembly .registers {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  padding: 10px 0;
+  margin: 10px 0 24px;
+}
+.assembly .registers code {
+  padding: 6px;
+}
+.asm-details h3 {
+  margin: 16px 0;
+}
+@media (max-width: 1090px) {
+  .assembly-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assembly .sim-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 690px) {
+  .assembly .sim-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assembly .processor {
+    padding: 10px;
+  }
+  .assembly .processor .sim-tools b {
+    width: 100%;
+  }
+  .assembly .net-grid label {
+    font-size: 12px;
+  }
+  .net-grid code {
+    min-width: 45px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm-wire.live .asm-line {
+    animation: none;
+  }
+}
+
+.assembly-svg {
+  min-width: 0;
+}
+.zoom-board .assembly-svg {
+  min-width: 1320px;
+}
+.asm-ctrl {
+  pointer-events: none;
+}
+.assembly .processor .asm-block text {
+  font-family: 'IBM Plex Sans', 'Microsoft YaHei', sans-serif;
+}
+.assembly .asm-details {
+  scroll-margin-top: 10px;
+}
+.assembly .port-info select {
+  min-width: 100px;
+}
+@media (max-width: 690px) {
+  .assembly .zoom-board .assembly-svg {
+    min-width: 1100px;
+  }
+}

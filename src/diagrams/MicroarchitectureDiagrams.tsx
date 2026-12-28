@@ -1,12 +1,7 @@
 import { Explore } from './Signals'
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Block, DiagramCanvas, Flow, StaticTable } from './shared'
-import { CircuitDiagram, type CircuitPart } from '../prototype/CircuitDiagram'
-import {
-  createDemoState,
-  demoInstructions,
-  runSingleCycle,
-} from '../simulation/singleCycle'
+export { SingleCycleDiagram } from './SingleCycle'
 
 export function ImplementationLevelsDiagram() {
   return (
@@ -296,123 +291,6 @@ export function CriticalPathDiagram() {
           快指令也必须等待同样长的单周期，这就是单周期 CPI=1 的代价。
         </text>
       </DiagramCanvas>
-    </div>
-  )
-}
-
-const stageNames = ['取指', '译码', '执行', '访存', '写回']
-const partSummaries: Record<CircuitPart, string> = {
-  pc: 'PC 在时钟边沿更新，保存当前指令地址。',
-  imem: '按 PC 组合读出 32 位指令。',
-  rf: '两个组合读口、一个同步写口。',
-  signext: '复制立即数符号位，将 16 位扩展为 32 位。',
-  srcb: 'ALUSrc=0 选 RD2，=1 选 SignImm。',
-  regdst: 'RegDst=0 写 rt，=1 写 rd。',
-  alu: 'lw/sw 做加法算地址，beq 做减法产生 Zero。',
-  dmem: 'lw 组合读，sw 在 MemWrite=1 时同步写。',
-  memtoreg: '选择 ALUResult 或 ReadData 写回。',
-  pcsourced: 'PCSrc 决定 PC+4 或分支目标。',
-  and: '只有 Branch 与 Zero 同时为 1 才跳转。',
-  control: '主译码器按 Op 分类，ALU 译码器结合 Funct。',
-  branchadd: '并行计算 PC+4+(SignImm<<2)。',
-  pcfour: '并行计算顺序下一地址 PC+4。',
-}
-
-export function SingleCycleDiagram() {
-  const [instructionIndex, setInstructionIndex] = useState(0),
-    [stage, setStage] = useState(0),
-    [playing, setPlaying] = useState(false),
-    [cpu, setCpu] = useState(createDemoState),
-    [part, setPart] = useState<CircuitPart>('srcb')
-  const instruction = demoInstructions[instructionIndex]
-  const result = runSingleCycle(instruction, cpu)
-  const advance = useCallback(() => {
-    if (stage < 4) setStage(stage + 1)
-    else {
-      setCpu(result.nextState)
-      setStage(0)
-    }
-  }, [stage, result.nextState])
-  useEffect(() => {
-    if (!playing) return
-    const timer = window.setInterval(advance, 1300)
-    return () => window.clearInterval(timer)
-  }, [playing, advance])
-  return (
-    <div className="single-cycle-visual">
-      <div className="diagram-controls">
-        <label>
-          指令
-          <select
-            value={instructionIndex}
-            onChange={(event) => {
-              setInstructionIndex(Number(event.target.value))
-              setStage(0)
-              setPlaying(false)
-            }}
-          >
-            {demoInstructions.map((item, index) => (
-              <option key={index} value={index}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button onClick={() => setPlaying(!playing)}>
-          {playing ? '暂停' : '播放'}
-        </button>
-        <button
-          onClick={() => {
-            setPlaying(false)
-            advance()
-          }}
-        >
-          单步
-        </button>
-        <button
-          onClick={() => {
-            setCpu(createDemoState())
-            setStage(0)
-            setPlaying(false)
-          }}
-        >
-          复位
-        </button>
-        <span>当前：{stageNames[stage]}</span>
-      </div>
-      <div className="single-cycle-stage-track">
-        {stageNames.map((name, index) => (
-          <button
-            key={index}
-            className={stage === index ? 'active' : ''}
-            onClick={() => {
-              setStage(index)
-              setPlaying(false)
-            }}
-          >
-            {index + 1} · {name}
-          </button>
-        ))}
-      </div>
-      <CircuitDiagram
-        result={result}
-        stage={stage}
-        playing={playing}
-        speed={1}
-        selected={part}
-        onSelect={setPart}
-        animate={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-        instructionLabel={instruction.label}
-      />
-      <div className="single-cycle-caption">
-        <b>{partSummaries[part]}</b>
-        <span>
-          {instruction.label} · ALUResult=0x
-          {result.aluResult.toString(16).toUpperCase()} · Zero={result.zero} ·
-          PCSrc={result.pcSrc} · NextPC=0x
-          {result.nextPc.toString(16).toUpperCase()}
-        </span>
-      </div>
     </div>
   )
 }

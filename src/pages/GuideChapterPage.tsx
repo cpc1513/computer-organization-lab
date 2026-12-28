@@ -1,11 +1,7 @@
+import { MipsBuild, MipsRoute } from '../diagrams/MipsBuild'
 import { Entry, ChapterStart } from './TrailPage'
 import type { PracticeProps } from '../hooks/useStudyProgress'
-import {
-  References,
-  Checkpoint,
-  EndQuiz,
-  Prediction,
-} from '../components/LessonPractice'
+import { Checkpoint, EndQuiz, Prediction } from '../components/LessonPractice'
 import { Fragment } from 'react'
 import { useLayoutEffect, useState } from 'react'
 import {
@@ -68,7 +64,6 @@ const placements: Record<string, number> = {
   'stack-frames': 45,
   'addressing-modes': 5,
   'implementation-levels': 7,
-  'single-cycle': 42,
   'control-decoder': 16,
   'performance-equation': 12,
   'critical-path': 10,
@@ -90,6 +85,8 @@ function GuideContent({
   block: GuideBlock
   lead?: boolean
 }) {
+  if (block.type === 'mips')
+    return block.lab === 'full' ? null : <MipsBuild lab={block.lab} />
   if (block.type === 'heading')
     return block.level === 3 ? <h3>{block.text}</h3> : <h4>{block.text}</h4>
   if (block.type === 'code')
@@ -152,6 +149,9 @@ export default function GuideChapterPage({
       chapter.sections.some(
         (s) =>
           s.id === anchor ||
+          s.blocks.some(
+            (b) => b.type === 'mips' && 'mips-' + b.lab === anchor,
+          ) ||
           s.id + '-walk' === anchor ||
           s.id + '-check' === anchor ||
           s.id + '-predict' === anchor ||
@@ -293,8 +293,8 @@ export default function GuideChapterPage({
                     {done ? '已完成' : '标记完成'}
                   </button>
                 </div>
+                {section.id==='ch7-s2'&&<MipsRoute/>}
                 <Entry id={section.id} progress={progress} record={record} />
-                <References id={section.id} />
                 {section.title === '自测题' ? (
                   <EndQuiz {...{ section, progress, record }} />
                 ) : (
@@ -302,13 +302,14 @@ export default function GuideChapterPage({
                     <Fragment key={index}>
                       <GuideContent block={block} lead={index === 0} />
                       {visuals
-                        .filter(
-                          (v) =>
-                            Math.min(
-                              placements[v] ?? 2,
-                              section.blocks.length,
-                            ) ===
-                            index + 1,
+                        .filter((v) =>
+                          v === 'single-cycle'
+                            ? block.type === 'mips' && block.lab === 'full'
+                            : Math.min(
+                                placements[v] ?? 2,
+                                section.blocks.length,
+                              ) ===
+                              index + 1,
                         )
                         .map((v) => (
                           <div key={v} className="guide-visual-set">

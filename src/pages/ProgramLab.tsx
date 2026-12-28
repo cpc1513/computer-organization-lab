@@ -1,4 +1,10 @@
-import { samples, key, initial } from '../simulation/programSource'
+import {
+  samples,
+  key,
+  initial,
+  beginner,
+  beginnerStart,
+} from '../simulation/programSource'
 import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router'
 import { Play, Pause, RotateCcw, StepForward, StepBack } from 'lucide-react'
@@ -108,6 +114,26 @@ export default function ProgramLab() {
     view(0)
   }
   const tips = source.split('\n')
+  const sampleIndex = samples.findIndex(([, text]) => text === source)
+  const [draft, keepDraft] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(key + '-custom')
+    } catch {
+      return null
+    }
+  })
+  function loadProgram(value: string) {
+    if (sampleIndex < 0 && source.trim()) {
+      keepDraft(source)
+      try {
+        localStorage.setItem(key + '-custom', source)
+      } catch {
+        warn(true)
+      }
+    }
+    reset(value === 'draft' ? draft! : samples[Number(value)][1])
+    if (editor.current) editor.current.scrollTo(0, 0)
+  }
   const marked = source === samples[0][1]
   const example = fs.findIndex((v) => v.op === 'add' && v.a === 17 && v.b === 5)
   const memory = fs
@@ -124,25 +150,50 @@ export default function ProgramLab() {
           <h1>从 C 到 CPU</h1>
         </div>
         <div className="sim-tools">
-          <select
-            aria-label="载入程序"
-            value=""
-            onChange={(e) => reset(samples[+e.target.value][1])}
-          >
-            <option value="" disabled>
-              载入示例
-            </option>
-            {samples.map(([title], i) => (
-              <option key={i} value={i}>
-                {title}
-              </option>
-            ))}
-          </select>
           <Link to="/assemble">用组装 CPU 运行 ↗</Link>
           <Link to="/chapter/7#single-cycle">单周期原理 ↗</Link>
         </div>
       </header>
       <section className="panel sim-bar">
+        <div className="sim-tools" style={{ marginBottom: 12 }}>
+          <label htmlFor="sample-picker">
+            <b>选择小程序</b>
+          </label>
+          <select
+            id="sample-picker"
+            aria-label="载入程序"
+            value={sampleIndex < 0 ? '' : sampleIndex}
+            onChange={(e) => loadProgram(e.target.value)}
+          >
+            <option value="" disabled>
+              自编程序
+            </option>
+            {draft && draft !== source && (
+              <option value="draft">恢复我的代码</option>
+            )}
+            <optgroup label="基础入门">
+              {beginner.map(([title], i) => (
+                <option key={title} value={beginnerStart + i}>
+                  {title}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="综合示例">
+              {samples.slice(0, beginnerStart - 1).map(([title], i) => (
+                <option key={title} value={i}>
+                  {title}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="调试练习">
+              <option value={beginnerStart - 1}>排查越界</option>
+            </optgroup>
+          </select>
+          <small>
+            {beginner[sampleIndex - beginnerStart]?.[2] ??
+              '选好后点击「运行到底」查看结果，也可以逐句执行。'}
+          </small>
+        </div>
         <div className="sim-tools">
           <button className="go" onClick={() => reset(source)}>
             编译并复位

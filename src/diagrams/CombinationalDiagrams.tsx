@@ -94,7 +94,7 @@ export function MuxDiagram() {
           2 选 1 · 门级实现
         </button>
         <button aria-pressed={wide} onClick={() => set(true)}>
-          8 选 1 · 课件实验
+          8 选 1 · 接线实验
         </button>
       </div>
       {wide ? <MuxChallenge /> : <TwoMux />}
@@ -111,7 +111,7 @@ function MuxChallenge() {
   return (
     <div>
       <p className="lab-hint">
-        原版 PDF 第 107 页。用选择线 ABC 实现 Y = AB′ + B′C′ + A′BC。先切换
+        用选择线 ABC 实现 Y = AB′ + B′C′ + A′BC。先切换
         ABC，再给对应数据端接 0 或 1，最后验证全部八种组合。
       </p>
       <div className="diagram-controls">

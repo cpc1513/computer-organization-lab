@@ -1,33 +1,8 @@
 import { Link } from 'react-router'
 import { useState } from 'react'
-import { origins, type Check } from '../content/checkpoints'
+import type { Check } from '../content/checkpoints'
 import type { GuideSection } from '../content/course'
 import { RichParagraph } from './RichText'
-import sources from '../content/sources.json'
-
-export function References({ id }: { id: string }) {
-  const rows = sources[id as keyof typeof sources]
-  if (!rows) return null
-  return (
-    <details className="refs">
-      <summary>
-        课件对照 · 原版 {rows.map((r) => r[1] + '–' + r[2]).join('、')} 页
-      </summary>
-      {rows.map(([name, start, end, m1, m2]) => (
-        <div key={start}>
-          <b>{name}</b>
-          <span>
-            原版 {start}–{end}
-          </span>
-          <span>
-            慕课堂 {m1}–{m2}
-          </span>
-        </div>
-      ))}
-      <p>按 PDF 阅读器的页序定位主题，可能与幻灯片页脚不同。</p>
-    </details>
-  )
-}
 import type { PracticeProps } from '../hooks/useStudyProgress'
 import {
   anchorOf,
@@ -145,12 +120,9 @@ function Written({ id, progress, record }: Props) {
 export function Checkpoint({ id, progress, record, center }: Props) {
   const item = bank[id]
   if (!item) return null
-  const title = origins[id]
-    ? '改编自 ' + origins[id]
-    : kindOf(id) +
-      (endQuestions[id]
-        ? ' · 第 ' + (Number(id.split('-q')[1]) + 1) + ' 题'
-        : '')
+  const title =
+    kindOf(id) +
+    (endQuestions[id] ? ' · 第 ' + (Number(id.split('-q')[1]) + 1) + ' 题' : '')
   const v = variants[id]
   const answered = progress.answers[id] !== undefined
   const body = (

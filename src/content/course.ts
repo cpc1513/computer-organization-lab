@@ -1,4 +1,14 @@
+export type MipsLab =
+  | 'parts'
+  | 'fetch'
+  | 'pc'
+  | 'extend'
+  | 'load'
+  | 'store'
+  | 'select'
+  | 'branch'
 export type GuideBlock =
+  | { type: 'mips'; lab: MipsLab | 'full' }
   | { type: 'text' | 'bullet' | 'code'; text: string }
   | { type: 'heading'; level: number; text: string }
   | { type: 'table'; rows: string[][] }

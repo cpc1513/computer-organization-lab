@@ -143,8 +143,8 @@ export default function TrailPage({ progress }: { progress: StudyProgress }) {
           的位置取出 5，加法器得到 22，寄存器保存结果。三次累加后得到 64。
         </p>
         <p>
-          下面按课程顺序拆解这个例子。章节号沿用课件，学习顺序从第 3
-          章直接进入第 5 章。
+          下面按知识点拆解这个例子。学完第 3 章的时序逻辑后，可直接进入第 5
+          章学习数字构建模块。
         </p>
         <div className="flowlinks">
           <Link to="/chapter/1">从第一章开始 →</Link>
